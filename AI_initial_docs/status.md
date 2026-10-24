@@ -1,6 +1,16 @@
 # Where the suite stands
 
-Status of 2026-10-04. Since 2026-09-29:
+Status of 2026-10-24. Since 2026-10-04:
+- **Tau Ceti has its own review site,**
+  [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/), made by Chris Birkbeck
+  ([CBirkbeck/tauceti-reviewed-by-test](https://github.com/CBirkbeck/tauceti-reviewed-by-test)) on
+  the suite: trust-extract's datasets, an S3 store named Tau Ceti, evidence-store's forms and intake,
+  evidence-core. It imports the probability store, and the probability store imports it. The
+  Reviewed-by pilot is retired: reviewed-by-pilot is archived and its page taken down.
+- **The Lean tools are on Lean 4.36.0-rc1,** challenge-gen after a fix: Lean now allows a
+  visibility before `variable`, which moved its binders in the syntax.
+
+Since 2026-09-29:
 - **The Lean tools follow Mathlib's toolchain** (§4). Every hour each checks whether Mathlib's
   master moved, and releases for the new toolchain once its build and tests pass. All five are on
   Lean 4.35.0-rc3.
@@ -67,7 +77,8 @@ as they were, with short "since this snapshot" notes where the proposal has move
 - **Tried on:**
   - LeanMachineLearning (at every push, by its own CI, with a store of its own; a catalogue and a
     claim's page for the regret bound of UCB, on site-pilot until 2026-10-03);
-  - Tau Ceti (the Reviewed-by pilot: Reviewed-by's page, with everything behind it on the suite);
+  - Tau Ceti ([Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/), Chris
+    Birkbeck's review site on the suite; the Reviewed-by pilot until 2026-10-24);
   - Mathlib itself:
     - the Mathlib Explorer;
     - a store of reviews of its probability theory, with three front ends and the catalogue's
@@ -110,9 +121,9 @@ All in the [LeanTrustBuilders](https://github.com/LeanTrustBuilders) organizatio
 | [challenge-gen](https://github.com/LeanTrustBuilders/challenge-gen) (`ChallengeGen`) | 4, standalone files | one Lean file per declaration that compiles on its own, a challenge for Comparator with the project as the solution: the declaration and what its text needs, copied from the project's source with the namespaces, sections, variables and notation around them, theorems' proofs replaced by `sorry`, TrustAnnotations' annotations removed, as a module. Beside each file, Comparator's configuration in Palomar's layout, listing the theorems to check. With `--import Mathlib`, a file imports Mathlib alone and copies what it needs of the project's other dependencies. ChallengeGen's readable tier, moved with its history on 2026-10-03; the flat tier was left behind. What a declaration needs comes from MeaningGraph. `challenge-gen` runs it under a project's `lake env`, on a whole library or a slice of one; `test/fidelity.py` checks that each file states what the project states, and that Comparator reaches no `sorry` it is not told to check. Lean core and MeaningGraph |
 | [mathlib-catalogue](https://github.com/LeanTrustBuilders/mathlib-catalogue) | 1, a catalogue (well-definedness.md §6) | what Mathlib's definitions are meant to be, declared from outside Mathlib: the domains of the Bochner integral, conditional expectation and the Radon–Nikodym derivative; the last two determined up to a.e. equality; characterizations of the real integral, of those two and of `ℝ` up to isomorphism. Mathlib's theorems cannot carry an attribute written elsewhere, so the catalogue restates them, each proved by the one it restates. CI publishes a small dataset per commit |
 | [lml-catalogue](https://github.com/LeanTrustBuilders/lml-catalogue) | 1, a catalogue | what LeanMachineLearning's definitions are meant to be, declared from outside it: the domains of `empMean'`, `ucbWidth'`, `regret` and `gap`, `argmax` determined up to ties, characterizations (the largest value of a tuple, Round-Robin's arm, the regret as a sum of gaps), specifications restated from the library, an example of an algorithm-environment sequence, and a discharger. It imports the Mathlib catalogue, built against LeanMachineLearning's Mathlib. CI publishes a dataset per commit with the analysis of every theorem of `LeanMachineLearning.Online.Bandit` |
-| [reviewed-by-pilot](https://github.com/LeanTrustBuilders/reviewed-by-pilot) | pilot | [Reviewed-by for Tau Ceti](https://leantrustbuilders.github.io/reviewed-by-pilot/): Reviewed-by's page as it was, with every tool behind it replaced by the suite (datasets, evidence-store's forms and intake, an S3 store, evidence-core); proposed tests are S3 challenges, the roadmaps' and Voyager's named results S3 records by agents. Follows Tau Ceti's main daily (3128639 on 2026-10-04, Lean 4.35.0-rc3); imports the probability store, whose reviews of Mathlib declarations Tau Ceti rests on appear on the page |
+| [reviewed-by-pilot](https://github.com/LeanTrustBuilders/reviewed-by-pilot) | pilot, archived on 2026-10-24 | replaced by [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/). Was Reviewed-by for Tau Ceti: Reviewed-by's page as it was, with every tool behind it replaced by the suite (datasets, evidence-store's forms and intake, an S3 store, evidence-core); proposed tests are S3 challenges, the roadmaps' and Voyager's named results S3 records by agents. It followed Tau Ceti's main daily and imported the probability store |
 | [mathlib-explorer](https://github.com/LeanTrustBuilders/mathlib-explorer) | 10, views (a front end for readers) | [Mathlib Explorer](https://leantrustbuilders.github.io/mathlib-explorer/): Mathlib for readers who know mathematics but not Lean: search in words, subjects, and a page per concept and theorem with the concept map (what it is built from) and the proof map (what its proof uses); the famous theorems, the undergraduate curriculum, the bibliography, a map of the subjects. Laid out from evidence-core's `docs`, `catalogs` and `graphs` |
-| [mathlib-probability-evidence](https://github.com/LeanTrustBuilders/mathlib-probability-evidence) | shared-evidence demo | [one store about Mathlib's probability theory](https://leantrustbuilders.github.io/mathlib-probability-evidence/), keyed by Mathlib Explorer's datasets, with three front ends built from it (the Referee-style site, a claim page, trust's front end). It imports the Tau Ceti and LeanMachineLearning stores and they import it: their reviews of Mathlib declarations appear here, and its reviews appear on their pages. Reviewed-by's page, which it showed until 2026-09-29, is now Tau Ceti's own, importing this store |
+| [mathlib-probability-evidence](https://github.com/LeanTrustBuilders/mathlib-probability-evidence) | shared-evidence demo | [one store about Mathlib's probability theory](https://leantrustbuilders.github.io/mathlib-probability-evidence/), keyed by Mathlib Explorer's datasets, with three front ends built from it (the Referee-style site, a claim page, trust's front end). It imports the Tau Ceti and LeanMachineLearning stores and they import it: their reviews of Mathlib declarations appear here, and its reviews appear on their pages. The Tau Ceti store is [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/)'s (the Reviewed-by pilot's until 2026-10-24) |
 | [review-sandbox](https://github.com/LeanTrustBuilders/review-sandbox) | test project | a small library with one claim, an evidence store with live intake, and [the claim's page](https://leantrustbuilders.github.io/review-sandbox/) |
 
 Nothing in the suite depends on Characterization, or on the original ChallengeGen or MeaningGraph
@@ -223,7 +234,8 @@ closure is enough to check its declaration: see dependency-testing.md §9 and
     pages show it by the name its `store.json` gives ("from the Mathlib probability store"), with
     no action buttons: acting on it happens in its own store.
 
-  Imports may be mutual: the probability store imports the two pilots' stores, and they import it.
+  Imports may be mutual: the probability store imports the Tau Ceti and LeanMachineLearning stores,
+  and they import it.
   Because imports are one level deep, this cannot loop.
 - **Front ends compute nothing.** The front ends are provisional (none is final): the Referee-style
   site and claim page, the Reviewed-by page, trust-web. Whatever produces or processes evidence or
