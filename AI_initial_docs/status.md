@@ -7,6 +7,9 @@ Status of 2026-10-24. Since 2026-10-04:
   the suite: trust-extract's datasets, an S3 store named Tau Ceti, evidence-store's forms and intake,
   evidence-core. It imports the probability store, and the probability store imports it. The
   Reviewed-by pilot is retired: reviewed-by-pilot is archived and its page taken down.
+- **The probability site is built on the catalogue's Mathlib** (`0653561`, v4.35.0-rc2), the
+  dataset of the Mathlib commit in the catalogue's lake-manifest: on a newer Mathlib the catalogue's
+  declarations no longer merge, and the site would lose its domains and characterizations.
 - **The Lean tools are on Lean 4.36.0-rc1,** challenge-gen after a fix: Lean now allows a
   visibility before `variable`, which moved its binders in the syntax.
 
