@@ -358,3 +358,53 @@ count them).
 when only a proof changed: on LeanMachineLearning, a Mathlib bump that removed proof fields from an
 instance (the first row) made semantic_hash mark 67 declarations stale underneath, and the rule none
 (§5). They are also why its hash could not agree with any graph that erases proofs everywhere (§1).
+
+## 11. Tactic defaults (`ltb-meaning/2`, 2026-12-01)
+
+**The problem.** A structure field or a binder with a tactic default (`lt_iff_le_not_ge : … := by
+intros; rfl`, `(μ : Measure α := by volume_tac)`) elaborates to `autoParam T tac`, where `tac` is a
+constant holding the tactic as a `Syntax` term. Under `ltb-meaning/1` that term was content, so
+`Preorder`, `Monoid`, `Rat` and almost everything above them rested on Lean's `Syntax`, `Name` and
+`String`. Across LeanMachineLearning's update from Lean 4.36.0-rc2 to 4.37.0-rc1 (datasets 1e4ce1b and
+99be44d), 97 of 3,587 declarations stayed current: Lean had rewritten `List.utf8Encode`, which
+`String` rests on.
+
+**The rule.** `ltb-meaning/2` erases `autoParam T tac` to `T`, which it reduces to: the tactic only
+says how elaboration fills an argument left out. Default values (`optParam T v`) are kept: `v` is a
+term of the library (`SummationFilter.unconditional β` for `tsum`), and challenge files need it.
+The local hash moves with the content (`ltb-local/4`); the content hash keeps the tactics, since the
+kernel checked them (`ltb-content/1`, unchanged).
+
+**The defaults hash** (`ltb-defaults/1`) hashes the tactics that fill *data* arguments, each with its
+position, so that a record can note "default changed" while its status stays. A tactic that fills a
+proof gets no note: what it produces is a proof.
+
+**Checked before deciding**, on a patched copy:
+- The kernel finds each of the 11,637 types and definition values that mention `autoParam`, in
+  Mathlib and everything it imports, definitionally equal to its erased form.
+- All 4,131 tactic constants there mention only constants of Lean's `Init`: erasing them can lose no
+  edge to a library's declaration. On LML and Statlib (2,545 declarations), every edge lost points
+  into Lean core, the declarations reaching `String` went from 2,458 to 12 (notations), and the
+  kernel check passes along `meaning` and `term`.
+- Erasing `optParam` as well lost real edges (to `SummationFilter.unconditional`) and made the
+  kernel check fail when a default is a project constant, for no gain. It was dropped.
+- On a fixture: changing a proof's tactic changes no hash but the content hash; changing a data
+  tactic changes the defaults hash; changing what a tactic macro expands to changes neither, but
+  the declarations that use the default move, since their terms hold the value.
+
+**Known limit.** The defaults hash sees a tactic's text, not what it does.
+
+**Simulated effect** on that LML update: 547 of 3,587 current instead of 97. 129 notations and
+metaprograms use Lean internals that did change; the rest of the stale-underneath declarations come
+from nine rewritten Mathlib definitions and instances (`WithTop.lattice`, `WithTop.instSupSet`,
+`ENNReal.instCompleteLinearOrder`, `GaloisCoinsertion.liftLattice`, …).
+
+**Released** on 2026-12-02: MeaningGraph db1b28f, extractor 0.15.0 (for Lean 4.37.0-rc1 only),
+evidence-core 0.18.0, evidence-store 0.8.0, referee-site 0.15.0, mathlib-explorer 0.3.0. **Records.**
+The three records of LML's and LMLExplore's stores were re-keyed at their own commits (on Lean 4.36.0
+and 4.36.0-rc2, with MeaningGraph's change cherry-picked onto those toolchains' branches locally; the
+old rule reproduced every old key there), in pull requests LeanMachineLearning/LML-evidence#2 and
+LMLExplore-evidence#3. Under the new rule, one of them is current across the update to 4.37.0-rc1
+that made it stale underneath under the old. The Mathlib probability store's 8 records keep
+`ltb-meaning/1`: its site shows the Mathlib dataset of 0653561 (Lean 4.35.0-rc2) extracted under the
+old rule, with which they agree.
