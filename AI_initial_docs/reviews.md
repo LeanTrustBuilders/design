@@ -10,8 +10,7 @@ used.
 [evidence-core](https://github.com/LeanTrustBuilders/evidence-core) computes statuses, threads and
 coverage; [evidence-store](https://github.com/LeanTrustBuilders/evidence-store) takes reviews in from
 GitHub issue forms and comments; and a claim's page in
-[referee-site](https://github.com/LeanTrustBuilders/referee-site) shows them
-([an example](https://leantrustbuilders.github.io/review-sandbox/)). See [status.md](status.md) §6. It draws on the three existing models:
+[referee-site](https://github.com/LeanTrustBuilders/referee-site) shows them. See [status.md](status.md) §6. It draws on the three existing models:
 Referee's verdicts with derived coverage, trust's marks and signed certificates, and Reviewed-by's
 marks, problem reports and AI labelling (review-tools-comparison.md). The failure modes F1 to F9 are
 those of [trusting-definitions.md](trusting-definitions.md) §2, and the personas P1 to P9 those of

@@ -252,7 +252,7 @@ The personas are those of interfaces-by-audience.md §2.
 | Referee `collect` | extractor fields. Its `build-site` becomes the static site; its diff and provenance logic become the evidence core. *Done, as trust-extract, referee-site and evidence-core* |
 | ChallengeGen | standalone files, challenges, and the independent list that the self-checks compare against |
 | Characterization, JunkValues | the annotation packages, with new kinds, rebuilt on the core package's generic extension. *Done for Characterization; not yet for JunkValues* |
-| trust-web | the explorer. *Done as a fork that reads indexes written from our datasets* |
+| trust-web | the explorer. *Done as a fork that read indexes written from our datasets; the fork, and referee-site's `trust-index` that wrote them, were removed on 2026-12-03* |
 | trust-cli, trust-server | signing and federation, for every kind of record |
 | Reviewed-by | the GitHub intake, the ledger conventions of S3, and write-back into docstrings as one more view. *evidence-store implements its model of intake (issue forms, comments, a bot keeping the ledger) for any repository; the Tau Ceti pilot keeps its records in an S3 store but still uses its own intake* |
 | Comparator | certification of challenges and claims |

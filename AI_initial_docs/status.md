@@ -1,6 +1,13 @@
 # Where the suite stands
 
-Status of 2026-10-24. Since 2026-10-04:
+Status of 2026-10-24, except for these deletions. On 2026-12-03, six repositories were deleted:
+mathlib-explorer, mathlib-probability-evidence, site-pilot, trust-web (the fork), review-sandbox and
+reviewed-by-pilot. The Mathlib datasets moved to
+[mathlib-datasets](https://github.com/LeanTrustBuilders/mathlib-datasets), where the Mathlib store
+reads them; referee-site's `trust-index` went with the fork (0.18.0); no store imports the
+probability store any more. The entries below dated before then describe them as they were.
+
+Since 2026-10-04:
 - **Tau Ceti has its own review site,**
   [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/), made by Chris Birkbeck
   ([CBirkbeck/tauceti-reviewed-by-test](https://github.com/CBirkbeck/tauceti-reviewed-by-test)) on
@@ -75,17 +82,14 @@ as they were, with short "since this snapshot" notes where the proposal has move
     - what characterizes it (`@[characterization]` on one theorem, with no predicate to add).
   - These shown on a definition's page, and its graph through any characterization the reader
     picks, instead of the construction.
-  - Catalogues declaring these from outside a library: one for Mathlib's definitions, merged into
-    a Mathlib site, and one for LeanMachineLearning's, merged into its site and a claim's page on site-pilot.
+  - Catalogues declaring these from outside a library: one for Mathlib's definitions and one for
+    LeanMachineLearning's.
 - **Tried on:**
-  - LeanMachineLearning (at every push, by its own CI, with a store of its own; a catalogue and a
-    claim's page for the regret bound of UCB, on site-pilot until 2026-10-03);
+  - LeanMachineLearning (at every push, by its own CI, with a store of its own; a catalogue);
   - Tau Ceti ([Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/), Chris
     Birkbeck's review site on the suite; the Reviewed-by pilot until 2026-10-24);
-  - Mathlib itself:
-    - the Mathlib Explorer;
-    - a store of reviews of its probability theory, with three front ends and the catalogue's
-      declarations. The stores of Tau Ceti and LeanMachineLearning import it, and it imports them;
+  - Mathlib itself, with a store keyed by the datasets of Mathlib's release tags (mathlib-evidence,
+    mathlib-datasets);
   - alpha-rar, a paper formalization whose definitions carry domains and characterizations;
   - a small test project, where AI reviewers found a deliberately planted definition error.
 - **Not started:**
@@ -117,17 +121,12 @@ All in the [LeanTrustBuilders](https://github.com/LeanTrustBuilders) organizatio
 | [extractor](https://github.com/LeanTrustBuilders/extractor) (`trust-extract`) | 2, extractor | a compiled library to an S2 dataset in one pass: nodes, three hashes, edges by notion, and facets (docstrings, source ranges, axioms and `sorry`, statements taken apart with the constant each identifier names, signatures, every annotation); and `trust-extract check`, the kernel check of a dataset's closures. Version 0.13.1 for Lean 4.35.0-rc3 and 0.13.0 for 4.35.0-rc2 (`ltb-dataset/2`; since 0.13.0 packages are named by Lake's manifest); 0.7.3 for 4.34.0 and 4.34.0-rc2 (`ltb-dataset/1`, with semantic_hash's content hash). The GitHub action `extract` (newest release for the library's toolchain, extraction, examples, publication as a release) is what every pilot's workflow uses |
 | [evidence-core](https://github.com/LeanTrustBuilders/evidence-core) | 6, evidence core | Python, no dependencies (0.16.1): record validation, statuses against a dataset, threads, tests and challenges (whether a test passes at the dataset's commit), what pages show (record views, where each declaration stands under every policy, claims, changes between datasets, the provenance ledger, source text, the dataset's analyses, what pins a definition down: specifications, characterizations, examples, domains and up-to relations, each with its source: author, reviewer or catalogue), coverage under a reader's policy, the review queue, revision diffs, migration from Reviewed-by, Referee and trust, evidence stores with their append-only check and the stores they import, the self-checks over datasets (`check-graph`, `compare-rules`), and `merge`, which adds a catalogue's dataset to its library's after checking that they agree on every shared meaning hash |
 | [evidence-store](https://github.com/LeanTrustBuilders/evidence-store) | 7, evidence store | the GitHub side of a store (0.7.2): issue forms (review, problem, question, proposed test, test, name, status), intake from issues, comments, closes and reopens by hand, and a bulk issue, the check on changes, commands for agents, fetching datasets from their releases (`dataset`), adding a file of records (`add`), fetching the stores a store imports at their current commits (`fetch-imports`), and `init` to set a repository up |
-| [referee-site](https://github.com/LeanTrustBuilders/referee-site) | 10, views | (0.12.0) lays out what evidence-core computes: a static site in Referee's image (claims, claims-only builds, statement anatomy with hovers, graphs, a private audit and the community's reviews, changes between builds, provenance; on a definition's page, where it is meant to apply, what it is determined up to and what pins it down; the graph through characterizations the reader picks), of a whole library or of a slice of one (`--modules`); a single page for one claim with its reviews (`referee-site claim`); and the index trust-web reads (`referee-site trust-index`). Each can include the records of imported stores (`--imports`), marked with the store they come from. Its GitHub action extracts a library's dataset, publishes it, records the build in the provenance ledger and builds the site, in the library's own CI; LeanMachineLearning's build uses it |
-| [trust-web](https://github.com/LeanTrustBuilders/trust-web) | 10, views (the explorer) | a fork of chrisflav/trust-web that reads indexes made from our datasets |
-| [site-pilot](https://github.com/LeanTrustBuilders/site-pilot) | pilot, no longer rebuilt | [its pages](https://leantrustbuilders.github.io/site-pilot/) as last built, on 2026-10-03: LeanMachineLearning at `d707a02` as the Referee-style site and in trust's front end, with the LeanMachineLearning catalogue's dataset merged in and [the claim's page of UCB's regret bound](https://leantrustbuilders.github.io/site-pilot/lml-ucb/); claims demos of two paper formalizations; and [Mathlib's probability theory](https://leantrustbuilders.github.io/site-pilot/mathlib-probability/) (a slice of 6,720 declarations), which mathlib-probability-evidence now builds. Its daily build, its evidence store and intake are switched off: LeanMachineLearning builds its own site with referee-site's action, and its store is [LeanMachineLearning/LML-evidence](https://github.com/LeanMachineLearning/LML-evidence) |
+| [referee-site](https://github.com/LeanTrustBuilders/referee-site) | 10, views | (0.12.0) lays out what evidence-core computes: a static site in Referee's image (claims, claims-only builds, statement anatomy with hovers, graphs, a private audit and the community's reviews, changes between builds, provenance; on a definition's page, where it is meant to apply, what it is determined up to and what pins it down; the graph through characterizations the reader picks), of a whole library or of a slice of one (`--modules`); a single page for one claim with its reviews (`referee-site claim`). Each can include the records of imported stores (`--imports`), marked with the store they come from. Its GitHub action extracts a library's dataset, publishes it, records the build in the provenance ledger and builds the site, in the library's own CI; LeanMachineLearning's build uses it |
 | [well-defined](https://github.com/LeanTrustBuilders/well-defined) (`WellDefined`) | 3, analyzers | the well-definedness analyzer: each use of a definition with a declared domain in a statement, and whether what is in scope shows its arguments to be in the domain (discharged, irrelevant, refuted, open, unapplied), with dischargers named as tactics. Lean core and TrustAnnotations. The extractor runs it (`trust-extract welldefined`, 0.8.0) |
 | [challenge-gen](https://github.com/LeanTrustBuilders/challenge-gen) (`ChallengeGen`) | 4, standalone files | one Lean file per declaration that compiles on its own, a challenge for Comparator with the project as the solution: the declaration and what its text needs, copied from the project's source with the namespaces, sections, variables and notation around them, theorems' proofs replaced by `sorry`, TrustAnnotations' annotations removed, as a module. Beside each file, Comparator's configuration in Palomar's layout, listing the theorems to check. With `--import Mathlib`, a file imports Mathlib alone and copies what it needs of the project's other dependencies. ChallengeGen's readable tier, moved with its history on 2026-10-03; the flat tier was left behind. What a declaration needs comes from MeaningGraph. `challenge-gen` runs it under a project's `lake env`, on a whole library or a slice of one; `test/fidelity.py` checks that each file states what the project states, and that Comparator reaches no `sorry` it is not told to check. Lean core and MeaningGraph |
 | [mathlib-catalogue](https://github.com/LeanTrustBuilders/mathlib-catalogue) | 1, a catalogue (well-definedness.md §6) | what Mathlib's definitions are meant to be, declared from outside Mathlib: the domains of the Bochner integral, conditional expectation and the Radon–Nikodym derivative; the last two determined up to a.e. equality; characterizations of the real integral, of those two and of `ℝ` up to isomorphism. Mathlib's theorems cannot carry an attribute written elsewhere, so the catalogue restates them, each proved by the one it restates. CI publishes a small dataset per commit |
 | [lml-catalogue](https://github.com/LeanTrustBuilders/lml-catalogue) | 1, a catalogue | what LeanMachineLearning's definitions are meant to be, declared from outside it: the domains of `empMean'`, `ucbWidth'`, `regret` and `gap`, `argmax` determined up to ties, characterizations (the largest value of a tuple, Round-Robin's arm, the regret as a sum of gaps), specifications restated from the library, an example of an algorithm-environment sequence, and a discharger. It imports the Mathlib catalogue, built against LeanMachineLearning's Mathlib. CI publishes a dataset per commit with the analysis of every theorem of `LeanMachineLearning.Online.Bandit` |
-| [reviewed-by-pilot](https://github.com/LeanTrustBuilders/reviewed-by-pilot) | pilot, archived on 2026-10-24 | replaced by [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/). Was Reviewed-by for Tau Ceti: Reviewed-by's page as it was, with every tool behind it replaced by the suite (datasets, evidence-store's forms and intake, an S3 store, evidence-core); proposed tests are S3 challenges, the roadmaps' and Voyager's named results S3 records by agents. It followed Tau Ceti's main daily and imported the probability store |
-| [mathlib-explorer](https://github.com/LeanTrustBuilders/mathlib-explorer) | 10, views (a front end for readers) | [Mathlib Explorer](https://leantrustbuilders.github.io/mathlib-explorer/): Mathlib for readers who know mathematics but not Lean: search in words, subjects, and a page per concept and theorem with the concept map (what it is built from) and the proof map (what its proof uses); the famous theorems, the undergraduate curriculum, the bibliography, a map of the subjects. Laid out from evidence-core's `docs`, `catalogs` and `graphs` |
-| [mathlib-probability-evidence](https://github.com/LeanTrustBuilders/mathlib-probability-evidence) | shared-evidence demo | [one store about Mathlib's probability theory](https://leantrustbuilders.github.io/mathlib-probability-evidence/), keyed by Mathlib Explorer's datasets, with three front ends built from it (the Referee-style site, a claim page, trust's front end). It imports the Tau Ceti and LeanMachineLearning stores and they import it: their reviews of Mathlib declarations appear here, and its reviews appear on their pages. The Tau Ceti store is [Tau Ceti Review](https://cbirkbeck.github.io/tauceti-reviewed-by-test/)'s (the Reviewed-by pilot's until 2026-10-24) |
-| [review-sandbox](https://github.com/LeanTrustBuilders/review-sandbox) | test project | a small library with one claim, an evidence store with live intake, and [the claim's page](https://leantrustbuilders.github.io/review-sandbox/) |
+| [mathlib-datasets](https://github.com/LeanTrustBuilders/mathlib-datasets) | 2, datasets | the datasets of Mathlib's release tags (`mathlib-dataset-<commit12>`), extracted with the extractor's action every Monday; the Mathlib store, [mathlib-evidence](https://github.com/LeanTrustBuilders/mathlib-evidence), reads them |
 
 Nothing in the suite depends on Characterization, or on the original ChallengeGen or MeaningGraph
 repositories, and since 2026-09-28 (extractor 0.9.0) not on semantic_hash either: it has no Lean
@@ -146,7 +145,7 @@ dependency outside the organization.
 | 5 | self-checks | **partly** | check 1, graph against hash (`evidence-core check-graph`), which led to the rule `ltb-meaning/1` (meaning-hash.md) and is now an invariant; check 2, the kernel checks each dataset closure (`trust-extract check`), along `meaning` on libraries of any size, along `term` (every proof) only on small ones; a comparison of rules (`evidence-core compare-rules`). The extractor's action runs the kernel check before publishing a dataset (LeanMachineLearning, the sandbox, the demos: every closure passes, along both notions), and referee-site shows the result on declarations, claim pages and the site. Not yet: checks 3 (extra dependencies, beyond dropping edges one at a time) and 4 (statement fidelity), the comparison with the flat printer, graph against hash in the workflows, and the kernel check for Tau Ceti |
 | 6 | evidence core | **built, in Python** | the proposal named TypeScript, Rust or Lean. Python matched the site builders that consume it, and the logic is small enough to port |
 | 7 | evidence store and intake | **built** | stores in repositories, filled from GitHub issues and comments (commands, closing and reopening by hand, a bulk issue taking one record per line in Reviewed-by's syntax) or by pull request. Every pilot and demo with a store takes all its input through it: the review sandbox, Tau Ceti, LeanMachineLearning and Mathlib's probability theory |
-| 8 | signing and federation | **started** | federation's static part (2026-09-29): a store lists the stores it imports in `store.json`, `evidence-store fetch-imports` fetches them at their current commit when pages are built, and the pages show their records about declarations here, marked with the store they come from (rules in §4). Not built: signing, and servers that exchange records. S3 reserves a `signature` field. trust's certificates are keyed by semantic_hash's proof-relevant hash, which our datasets no longer carry: trust-web's index carries our content hash (`ltb-content/1`) instead |
+| 8 | signing and federation | **started** | federation's static part (2026-09-29): a store lists the stores it imports in `store.json`, `evidence-store fetch-imports` fetches them at their current commit when pages are built, and the pages show their records about declarations here, marked with the store they come from (rules in §4). Not built: signing, and servers that exchange records. S3 reserves a `signature` field. trust's certificates are keyed by semantic_hash's proof-relevant hash, which our datasets no longer carry |
 | 9 | evidence generators | **not started** | AI agents do take part as reviewers (§6), and anyone can propose a test (an S3 challenge), but nothing generates examples, disproofs or challenges |
 | 10 | views | **partly** | the formal layer of I1, a first review page (§6), and what a definition is meant to be on its page, with its graph through a characterization. Missing: the math-language layer and conventions panel, a review workspace with a personal queue, the pull-request bot and policy gate, editor integration, an MCP interface, the dashboard, an explorer across libraries |
 
@@ -234,14 +233,13 @@ closure is enough to check its declaration: see dependency-testing.md §9 and
   - **the reader decides whether imported reviews count,** with a fifth policy switch (on by
     default), which makes 32 precomputed policies;
   - **nothing is written into an imported record.** Its store is kept beside it in memory, and
-    pages show it by the name its `store.json` gives ("from the Mathlib probability store"), with
+    pages show it by the name its `store.json` gives ("from the LeanMachineLearning store"), with
     no action buttons: acting on it happens in its own store.
 
-  Imports may be mutual: the probability store imports the Tau Ceti and LeanMachineLearning stores,
-  and they import it.
+  Imports may be mutual: two stores may import each other.
   Because imports are one level deep, this cannot loop.
 - **Front ends compute nothing.** The front ends are provisional (none is final): the Referee-style
-  site and claim page, the Reviewed-by page, trust-web. Whatever produces or processes evidence or
+  site, the claim page and the library site, all three from referee-site. Whatever produces or processes evidence or
   datasets is in the tools, and a front end only lays out what they computed: record views, statuses,
   where a declaration stands under each policy, claims, changes, provenance, source text and the
   dataset's analyses come from evidence-core; forms and dataset fetching from evidence-store;
@@ -532,9 +530,8 @@ In the order that seems most useful:
    the domain it was made against.
 3. **An evidence store for LeanMachineLearning,** with a claim page per claim: the suite in front
    of reviewers other than us. The store is LeanMachineLearning/LML-evidence (since 2026-10-03),
-   and LeanMachineLearning's own CI builds the site with it. It imports the probability store, so
-   the site shows its reviews of the Mathlib declarations LeanMachineLearning uses. To do: claim
-   pages and the catalogue in that build (UCB's page is on site-pilot only), and reviewers.
+   and LeanMachineLearning's own CI builds the site with it. To do: claim pages and the catalogue in
+   that build, and reviewers.
 4. **The pull-request bot** (I4): what a change made stale, from two datasets and a store.
 5. **The self-checks in the pilots' workflows** (piece 5).
    - Done: the kernel check runs in the pilots' workflows (not yet Tau Ceti's), and referee-site

@@ -726,11 +726,6 @@ extended to the choices of §3.12.
     - a definition's page shows its profile;
     - the claim page shows the list of what is left open;
     - the review form lists the open obligations, to tick.
-  - mathlib-explorer:
-    - a page of the conventions that surprise newcomers, built from the catalogue's convenience and
-      convention entries, each with its reason;
-    - "up to" made plain on pages such as `condExp`'s: "one particular function among those equal
-      almost everywhere".
 
 ---
 
