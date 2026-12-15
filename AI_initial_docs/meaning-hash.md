@@ -408,3 +408,47 @@ LMLExplore-evidence#3. Under the new rule, one of them is current across the upd
 that made it stale underneath under the old. The Mathlib probability store's 8 records keep
 `ltb-meaning/1`: its site shows the Mathlib dataset of 0653561 (Lean 4.35.0-rc2) extracted under the
 old rule, with which they agree.
+
+## 12. Characterizations and the property hash (2026-12-14)
+
+**The idea.** A definition that is the one object with a property `P` did not change when `P` did not and
+the characterization still holds, however the definition was rewritten. That is a second certificate for
+restored hashes, next to bridges (S3's carries), and it needs nothing of the old version but its hash.
+
+**When it is sound.** For `∀ args x, x = d args ↔ P x args`, proved in both versions on the standard axioms:
+
+- the **property hash** (`ltb-property/1`: the theorem's meaning hash with a marker in the place of `d`) is
+  the same in both versions;
+- the theorem is **total**: every argument of `d`, its universe levels included, no other assumption, and
+  `=` as the relation. A characterization on a domain or up to a.e. equality certifies nothing above `d`;
+- `P` does not rest on `d`, at any depth. "The supremum on `EReal` is the least upper bound" can be proved
+  for the order of a structure built with that supremum: true, and it says nothing.
+- What `P` rests on may have been rewritten too, if it is certified first. The certificates are found in
+  rounds, so that two definitions cannot certify each other. From August to November 2026, only 2 of 11
+  properties kept their hash as it stood: `Decidable`, `Set` and `WithTop` had been rewritten under them.
+
+**Measured** with every Mathlib declaration taken as if it had been reviewed:
+
+| | 2ddf59c → 31ce06e | 31ce06e → e8b8be4 |
+|---|---:|---:|
+| stale underneath | 88,495 | 161,836 |
+| old hash restored by bridges of the four ring classes of mathlib4#46710 | | 65,156 |
+| with mathlib-catalogue's characterizations | 53,942 (11 definitions, no bridge) | 75,882 |
+
+- `ℕ∞`'s complete linear order took six hand-written bridges in the first update. Its characterization is
+  one theorem, over a lemma it shares with `ℝ≥0∞` and `EReal`. The same file builds on Mathlib from August
+  to December.
+- **In advance or on demand.** Characterizing the 500 most used definitions before the first update would
+  have recovered nothing, and the 1,000 most used 42,720 declarations, through 3 definitions. So: on demand,
+  for what the proof ladder leaves open. A characterization written after the update works, since it is
+  proved on the old version too.
+- **Found by shape.** Theorems already in Mathlib pin down 1 to 2% of the rewritten definitions. One of 27
+  found in the first update was wrong: `List.mem_merge` says which elements a list has, not which list it
+  is. Nothing is certified without the annotation.
+
+**What is left** in the second update: 11,078 of the 11,510 stale declarations of measure theory. They
+reach `iSup` through `ConditionallyCompleteLattice`, which gained an axiom (mathlib4#35674), so neither a
+bridge nor a characterization applies, though the supremum itself is unchanged.
+
+**Rejected.** Hashing a definition by its characterization, in place of its content, would need no carry.
+But adding a characterization would then change every hash above the definition.
